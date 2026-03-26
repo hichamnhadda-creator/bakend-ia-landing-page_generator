@@ -8,7 +8,16 @@ import apiRoutes from './routes';
 const app = express();
 
 // Middlewares
-app.use(cors({ origin: config.frontendUrl }));
+const allowedOrigins = [config.frontendUrl, 'http://localhost:3000', 'https://ia-landing-page-generator.netlify.app'];
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  }
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
